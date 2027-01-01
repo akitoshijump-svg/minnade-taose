@@ -62,6 +62,7 @@ main{flex:1;min-height:0;overflow:auto}
 #panel{background:var(--panel);padding:10px max(2.5vw,12px) 12px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0;border-left:1px solid var(--line)}
 @media(max-width:860px),(orientation:portrait) and (max-width:1100px){#panel{border-left:0;border-top:1px solid var(--line)}}
 .cap{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;color:var(--sub);margin:0 0 3px;line-height:1.3}
+.whorow[hidden]{display:none}
 .whorow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
 .whorow label{margin:0}
 .whorow select{min-height:42px;padding:4px 10px}
@@ -78,7 +79,7 @@ main{flex:1;min-height:0;overflow:auto}
 @keyframes bump{50%{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){.tap.bump{animation:none}}
 .right{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}
-.right input{width:100%;font-size:clamp(28px,5vw,40px);font-weight:900;text-align:center;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:2px;min-height:56px}
+#num{width:100%;font-size:clamp(28px,5vw,40px);font-weight:900;text-align:center;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:2px;min-height:56px}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .mini .btn{min-height:44px;padding:0;font-size:16px}
 #go{flex:none;width:100%;border:0;border-radius:18px;background:var(--red);color:#fff;font-size:24px;font-weight:900;min-height:62px;cursor:pointer;box-shadow:0 5px 0 #a3271f;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:4px}
@@ -92,7 +93,7 @@ main{flex:1;min-height:0;overflow:auto}
   #panel{gap:12px;padding:14px 22px}
   .lv button,.nums button{min-height:56px}
   .tap{min-height:180px;font-size:80px}
-  .right input{min-height:90px;font-size:48px}
+  #num{min-height:90px;font-size:48px}
   .mini .btn{min-height:54px}
   #go{min-height:76px;font-size:28px}
 }
@@ -100,12 +101,12 @@ main{flex:1;min-height:0;overflow:auto}
   #panel{gap:12px;padding:14px 22px}
   .lv button,.nums button{min-height:58px}
   .tap{min-height:170px;font-size:76px}
-  .right input{min-height:96px;font-size:48px}
+  #num{min-height:96px;font-size:48px}
   .mini .btn{min-height:56px}
   #go{min-height:76px;font-size:28px}
 }
-@media(max-height:700px) and (orientation:portrait){#panel{gap:6px;padding-top:8px;padding-bottom:8px}.cap span+span{display:none}.lv button,.nums button{min-height:40px}.tap{min-height:92px;font-size:46px}.tap small{display:none}.right input{min-height:48px}.mini .btn{min-height:40px}#go{min-height:54px;font-size:22px}#last{min-height:22px}#v-battle{grid-template-rows:minmax(130px,1fr) auto}}
-@media(max-height:620px) and (orientation:landscape){.tap{min-height:110px;font-size:52px}.right input{min-height:56px}.lv button,.nums button{min-height:42px}#go{min-height:56px}#panel{gap:6px}}
+@media(max-height:700px) and (orientation:portrait){#panel{gap:6px;padding-top:8px;padding-bottom:8px}.cap span+span{display:none}.lv button,.nums button{min-height:40px}.tap{min-height:92px;font-size:46px}.tap small{display:none}#num{min-height:48px}.mini .btn{min-height:40px}#go{min-height:54px;font-size:22px}#last{min-height:22px}#v-battle{grid-template-rows:minmax(130px,1fr) auto}}
+@media(max-height:620px) and (orientation:landscape){.tap{min-height:110px;font-size:52px}#num{min-height:56px}.lv button,.nums button{min-height:42px}#go{min-height:56px}#panel{gap:6px}}
 
 h2{font-size:20px;font-weight:900;margin:4px 0 10px}
 label,.lab{display:block;font-weight:800;font-size:14px;color:var(--sub);margin:12px 0 5px}
