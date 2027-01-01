@@ -28,7 +28,7 @@
   const STR = [['やさしい', 0.5], ['ふつう', 1], ['つよい', 2], ['とてもつよい', 4]];
   const BASE = [30, 50, 80, 110, 150, 200, 260, 330, 410, 500];
 
-  const defaults = () => ({ v: 1, team: '', members: [], size: 30, str: 0, log: [] });
+  const defaults = () => ({ v: 1, team: '', members: [], size: 1, str: 0, log: [] });
 
   function techList(st) {
     return TECHS.concat((st.custom || []).map((c, i) => ({ id: 'c' + i, name: c[0], lv: +c[1] || 0, g: 'じぶんで登録' })));
@@ -37,7 +37,7 @@
 
   function hp(k, st) {
     const round = Math.floor(k / BASE.length);
-    return Math.max(50, Math.round(st.size * BASE[k % BASE.length] * STR[st.str][1] * (1 + 0.5 * round) / 10) * 10);
+    return Math.max(10, Math.round(st.size * BASE[k % BASE.length] * STR[st.str][1] * (1 + 0.5 * round) / 5) * 5);
   }
 
   // 記録から、いま何体目のボスで、どれだけ減ったかを出す
